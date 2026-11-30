@@ -670,6 +670,35 @@ class Flappy:
             time.sleep(max(0.0, 1.0 / self.fps - spent))
 
 
+def _install_close_guard(keyboard, console):
+    """Restore the keyboard lights when the window is closed mid-game.
+
+    Pressing esc runs the finally block, but clicking the window's X kills the
+    process outright, which used to leave the board stuck on the last frame.
+    """
+    if os.name != "nt" or keyboard is None:
+        return None
+
+    def on_console_event(event):
+        # only the "window is going away" events need us; Ctrl+C keeps its
+        # normal behaviour and the finally block below still restores the lights
+        if event not in (2, 5, 6):      # CTRL_CLOSE, CTRL_LOGOFF, CTRL_SHUTDOWN
+            return 0
+        try:
+            keyboard.close()
+        finally:
+            console.close()
+        return 0
+
+    try:
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        handler = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_uint)(on_console_event)
+        kernel32.SetConsoleCtrlHandler(handler, True)
+        return handler  # keep the callback alive for the process lifetime
+    except (OSError, ValueError):
+        return None
+
+
 def _wait_if_double_clicked():
     """Keep the window open when the exe was started from Explorer."""
     if not getattr(sys, "frozen", False):
@@ -721,11 +750,13 @@ def main(argv=None):
 
     beeper = Beeper(enabled=not args.mute)
     console = Console()
+    close_guard = _install_close_guard(keyboard, console)
     game = Flappy(
         keyboard, beeper, sim=args.sim, fps=args.fps,
         smooth=args.smooth, level=args.level - 1,
     )
     game.time_limit = args.seconds
+    _ = close_guard  # the handler must outlive main's frame
     try:
         game.run()
     except KeyboardInterrupt:

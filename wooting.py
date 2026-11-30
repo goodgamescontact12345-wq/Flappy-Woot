@@ -158,6 +158,8 @@ class RGB:
             lib.wooting_rgb_array_set_single.restype = ctypes.c_bool
             lib.wooting_rgb_array_update_keyboard.restype = ctypes.c_bool
             lib.wooting_rgb_reset.restype = ctypes.c_bool
+            lib.wooting_rgb_reset_rgb.restype = ctypes.c_bool
+            lib.wooting_rgb_close.restype = ctypes.c_bool
             lib.wooting_rgb_device_info.restype = ctypes.POINTER(_UsbMeta)
             if not lib.wooting_rgb_kbd_connected():
                 return
@@ -198,12 +200,20 @@ class RGB:
             self.enabled = False
 
     def close(self):
-        if self.enabled and self.lib is not None:
-            try:
-                self.lib.wooting_rgb_reset()
-            except OSError:
-                pass
-            self.enabled = False
+        """Hand the keyboard back to its own lighting."""
+        self.enabled = False
+        if self.lib is None:
+            return
+        try:
+            # reset() restores the colours; close() restores them AND releases
+            # the device handle, which is what the SDK asks for on exit
+            self.lib.wooting_rgb_reset()
+            self.lib.wooting_rgb_close()
+            # the USB writes are asynchronous: leave time for them to land
+            # before the process tears the handle down
+            time.sleep(0.25)
+        except OSError:
+            pass
 
 
 class Keyboard:
