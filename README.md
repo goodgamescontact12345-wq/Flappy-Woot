@@ -3,6 +3,8 @@
 A tiny Flappy Bird for a Wooting keyboard: how far you press a key is how high
 the bird flies.
 
+![FlappyWoot in action](docs/gameplay.gif)
+
 ## Play
 
 ```

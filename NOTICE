@@ -1,0 +1,29 @@
+FlappyWoot
+Copyright (c) 2026 goodgamescontact12345-wq
+Licensed under the MIT License (see LICENSE).
+
+This project redistributes two unmodified third-party binaries, both licensed
+under the Mozilla Public License 2.0 (MPL-2.0). They are shipped as vendored
+files and were not modified.
+
+  vendor/wooting_analog_sdk_dist.dll
+    Wooting Analog SDK 0.9.1
+    Copyright (c) Wooting Technologies B.V.
+    Source form: https://github.com/WootingKb/wooting-analog-sdk
+    (the MPL-2.0 requires the source of the covered files to be available;
+    the link above is that source)
+
+  vendor/wooting-rgb-sdk64.dll
+    Wooting RGB SDK 1.8.0
+    Copyright (c) Wooting Technologies B.V.
+    Source form: https://github.com/WootingKb/wooting-rgb-sdk
+
+  vendor/wooting-analog-sdk.h
+  vendor/wooting-rgb-sdk.h
+    Headers from the same two projects, also MPL-2.0.
+
+The MPL-2.0 text is available at https://mozilla.org/MPL/2.0/ and applies to
+those four files only. Everything else in this repository is MIT licensed.
+
+Wooting, Wootility and the Wooting logo are trademarks of Wooting Technologies
+B.V. This project is not affiliated with or endorsed by Wooting.
