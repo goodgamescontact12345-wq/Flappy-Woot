@@ -3,8 +3,6 @@
 A tiny Flappy Bird for a Wooting keyboard: how far you press a key is how high
 the bird flies.
 
-![FlappyWoot in action](docs/gameplay.gif)
-
 **Just want to play?** Grab `FlappyWoot.exe` from
 [Releases](https://github.com/goodgamescontact12345-wq/Flappy-Woot/releases/latest)
 and double-click it — no Python needed.
