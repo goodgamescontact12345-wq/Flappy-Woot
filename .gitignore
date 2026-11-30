@@ -3,3 +3,8 @@ __pycache__/
 
 # per-difficulty best scores
 .best-scores
+
+# one-file build output
+build/
+dist/
+*.spec

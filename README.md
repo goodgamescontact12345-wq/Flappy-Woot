@@ -5,6 +5,10 @@ the bird flies.
 
 ![FlappyWoot in action](docs/gameplay.gif)
 
+**Just want to play?** Grab `FlappyWoot.exe` from
+[Releases](https://github.com/goodgamescontact12345-wq/wooting/releases/latest)
+and double-click it — no Python needed.
+
 ## Play
 
 ```

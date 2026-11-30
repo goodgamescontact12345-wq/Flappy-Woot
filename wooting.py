@@ -13,7 +13,8 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VENDOR = os.path.join(HERE, "vendor")
+# in a one-file build the bundled vendor folder is unpacked into _MEIPASS
+VENDOR = os.path.join(getattr(sys, "_MEIPASS", HERE), "vendor")
 
 # USB HID keyboard usage ids (the Analog SDK's default keycode mode).
 KEY_D = 0x07

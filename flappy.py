@@ -24,7 +24,11 @@ import time
 
 from wooting import KEY_D, KEY_ESC, KEY_F, KEY_S, Keyboard, WootingError
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+# frozen (one-file exe): keep scores next to the .exe, not in the temp unpack dir
+if getattr(sys, "frozen", False):
+    HERE = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    HERE = os.path.dirname(os.path.abspath(__file__))
 BEST_FILE = os.path.join(HERE, ".best-scores")
 
 FIELD_W = 62
@@ -666,6 +670,16 @@ class Flappy:
             time.sleep(max(0.0, 1.0 / self.fps - spent))
 
 
+def _wait_if_double_clicked():
+    """Keep the window open when the exe was started from Explorer."""
+    if not getattr(sys, "frozen", False):
+        return
+    try:
+        input("\nPress Enter to close...")
+    except (EOFError, KeyboardInterrupt):
+        pass
+
+
 def main(argv=None):
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -696,11 +710,13 @@ def main(argv=None):
             print("Could not open the Wooting SDK:")
             print("  " + str(exc).replace("\n", "\n  "))
             print("\nTry:  python flappy.py --sim   (demo without a keyboard)")
+            _wait_if_double_clicked()
             return 2
         if keyboard.analog.device_count == 0:
             keyboard.close()
             print("The Analog SDK is installed but no analog keyboard answered.")
             print("Check the cable, open Wootility once, then try again.")
+            _wait_if_double_clicked()
             return 2
 
     beeper = Beeper(enabled=not args.mute)
