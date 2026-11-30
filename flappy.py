@@ -102,6 +102,26 @@ def level_params(index):
     }
 
 
+# one line per difficulty, index 0 = key "1" ... index 9 = key "0"
+LEVEL_NAMES = (
+    "very easy", "easy", "steady", "busy", "brisk",
+    "tense", "hard", "very hard", "severe", "brutal",
+)
+
+LEVEL_BLURBS = (
+    "huge gaps, slow pipes",
+    "wide gaps, gentle pace",
+    "roomy gaps, easy pace",
+    "tighter, quicker pipes",
+    "half-size gaps, brisk",
+    "narrow now, no drifting",
+    "small windows, fast",
+    "thin slots at speed",
+    "barely a gap, quicker",
+    "tiny gaps, fastest",
+)
+
+
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 
@@ -292,6 +312,11 @@ class Flappy:
     @property
     def best_score(self):
         return self.best.get(self.level, 0)
+
+    @property
+    def level_line(self):
+        """e.g. '4 · tighter, quicker pipes'"""
+        return f"{level_label(self.level)} \u00b7 {LEVEL_BLURBS[self.level]}"
 
     def _load_best(self):
         try:
@@ -528,6 +553,7 @@ class Flappy:
                 ("", None),
                 ("press 1 - 0 for difficulty", GREY),
                 ("", None),
+                (self.level_line, level_colour(self.level)),
                 ("", None),
                 ("hold to fly", WHITE),
             ], scale_at=3)
@@ -539,6 +565,7 @@ class Flappy:
                 ("", None),
                 ("press 1 - 0 for difficulty", GREY),
                 ("", None),
+                (self.level_line, level_colour(self.level)),
                 ("", None),
             ], scale_at=5)
         elif self.state == "dead":
@@ -549,6 +576,7 @@ class Flappy:
                 ("", None),
                 ("press 1 - 0 to fly that level", GREY),
                 ("", None),
+                (self.level_line, level_colour(self.level)),
                 ("", None),
                 ("or press S to fly again", GREY),
             ], scale_at=5)
@@ -565,6 +593,8 @@ class Flappy:
             ("touch anything = game over", GREY),
             ("", None),
             ("difficulty, press 1 - 0", GREY),
+            ("", None),
+            (self.level_line, level_colour(self.level)),
             ("", None),
             ("1 = easy        0 = brutal", GREY),
             ("", None),
